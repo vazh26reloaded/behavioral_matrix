@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Personality Quiz</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            padding: 30px;
+            background: #f5f7fa;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 700px;
+            margin: auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        button {
+            margin: 10px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            background: #0078D4;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #005ea2;
+        }
+
+        .content {
+            text-align: left;
+            margin-top: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2 id="question">How do you usually communicate?</h2>
+
+    <div id="answers">
+        <button onclick="answer('formal')">Formal</button>
+        <button onclick="answer('informal')">Informal</button>
+    </div>
+
+    <div id="result" class="content"></div>
+</div>
+
+<script>
+
+let step = 1;
+let path1 = "";
+
+// ✅ CHAPTER CONTENT (shortened but structured — you can expand)
+const chapters = {
+
+    controller: `
+    <h3>♟️ CONTROLLER</h3>
+    <p><b>Attributes:</b> Strong-willed, confident, decisive, task-oriented.</p>
+    <p><b>Strengths:</b> Gets things done fast, calm under pressure, innovative, natural leader.</p>
+    <p><b>Weaknesses:</b> May neglect feelings, weak in emotional support, relationships not priority.</p>
+    <p><b>How to deal:</b> Be submissive when needed, focus on results, present practical ideas.</p>
+    `,
+
+    analyst: `
+    <h3>🧠 ANALYST</h3>
+    <p><b>Attributes:</b> Data-driven, cautious, serious, security-focused.</p>
+    <p><b>Strengths:</b> Systematic, strong in risk management, loves rules and structure.</p>
+    <p><b>Weaknesses:</b> Slow decision-making, not flexible, avoids initiating conversation.</p>
+    <p><b>How to deal:</b> Provide data, encourage action, share new useful insights.</p>
+    `,
+
+    promoter: `
+    <h3>🎤 PROMOTER</h3>
+    <p><b>Attributes:</b> Expressive, energetic, outgoing, entertaining.</p>
+    <p><b>Strengths:</b> Creative, fun, people enjoy their presence, great starters.</p>
+    <p><b>Weaknesses:</b> Impulsive, poor follow-through, not detail-oriented.</p>
+    <p><b>How to deal:</b> Give recognition, protect ego, involve in execution not planning.</p>
+    `,
+
+    supporter: `
+    <h3>💙 SUPPORTER</h3>
+    <p><b>Attributes:</b> Caring, people-oriented, avoids conflict.</p>
+    <p><b>Strengths:</b> Encouraging, loyal, willing to serve, puts others first.</p>
+    <p><b>Weaknesses:</b> Avoids confrontation, tries to please everyone, weak in planning.</p>
+    <p><b>How to deal:</b> Don’t push too hard, appreciate them, help them speak up.</p>
+    `
+};
+
+
+function answer(choice){
+
+    if(step === 1){
+        path1 = choice;
+
+        document.getElementById("question").innerText = "Do you lead or go with the flow?";
+        document.getElementById("answers").innerHTML = `
+            <button onclick="answer('dominant')">Dominant</button>
+            <button onclick="answer('gowith')">Goes With</button>
+        `;
+        step = 2;
+    }
+
+    else if(step === 2){
+
+        let resultKey = "";
+
+        if(path1 === "formal" && choice === "dominant"){
+            resultKey = "controller";
+        }
+        else if(path1 === "formal" && choice === "gowith"){
+            resultKey = "analyst";
+        }
+        else if(path1 === "informal" && choice === "dominant"){
+            resultKey = "promoter";
+        }
+        else if(path1 === "informal" && choice === "gowith"){
+            resultKey = "supporter";
+        }
+
+        document.getElementById("question").innerText = "Your Result";
+        document.getElementById("answers").innerHTML = `
+            <button onclick="restart()">Restart</button>
+        `;
+
+        document.getElementById("result").innerHTML = chapters[resultKey];
+    }
+}
+
+function restart(){
+    step = 1;
+    document.getElementById("result").innerHTML = "";
+
+    document.getElementById("question").innerText = "How do you usually communicate?";
+    document.getElementById("answers").innerHTML = `
+        <button onclick="answer('formal')">Formal</button>
+        <button onclick="answer('informal')">Informal</button>
+    `;
+}
+
+</script>
+
+</body>
+</html>
